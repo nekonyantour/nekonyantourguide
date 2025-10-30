@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nekonyan Tour - Japan Attractions & Tickets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ff6b9d;
+        }
+
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ticket-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .ticket-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ticket-content {
+            padding: 1.5rem;
+        }
+
+        .ticket-content h3 {
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .ticket-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffa07a;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-card h3 {
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: #ffa07a;
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .info-box {
+            background: #f0f8ff;
+            border-left: 4px solid #ff6b9d;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+            margin-top: 1rem;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .reviews-slider {
+            max-width: 900px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .review-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .review-slide {
+            min-width: 100%;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .review-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 157, 0.9);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: rgba(255, 107, 157, 1);
+        }
+
+        .slider-btn.prev {
+            left: 10px;
+        }
+
+        .slider-btn.next {
+            right: 10px;
+        }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 5px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: #ff6b9d;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-header h2 {
+            color: #ff6b9d;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a onclick="showSection('home')">Home</a></li>
+            <li><a onclick="showSection('booking')">Book Now</a></li>
+            <li><a onclick="showSection('payment')">Payment</a></li>
+            <li><a onclick="showSection('reviews')">Reviews</a></li>
+            <li><a onclick="showSection('contact')">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="section">
+        <div class="hero">
+            <h1>🐱 Nekonyan Tour</h1>
+            <p>Your Gateway to Japan's Most Popular Attractions & Tickets</p>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Available Tickets & Attractions</h2>
+            <div class="tickets-grid">
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.squarespace-cdn.com/content/v1/62d52638c95a125ca4e9aa5b/3f827a90-ff7a-478b-bc73-8bd182a1769a/Ghibli-Museum-Entrance') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Ghibli Museum</h3>
+                        <p>Enter the magical world of Studio Ghibli in Mitaka, Tokyo</p>
+                        <div class="price">$20 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/0e/d0/22/caption.jpg?w=900&h=500&s=1') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Ghibli Park</h3>
+                        <p>Explore the enchanting Ghibli Park in Aichi Prefecture</p>
+                        <div class="price">$50 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://nintendosoup.com/wp-content/uploads/2018/03/pokemon-center-tokyo-dx-cafe-mar132018-photo-9-1038x576.jpg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Pokemon Cafe</h3>
+                        <p>Dine with Pikachu and friends at this themed restaurant</p>
+                        <div class="price">$10 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://i.ytimg.com/vi/gJN7sodrRCE/maxresdefault.jpg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Kirby Cafe</h3>
+                        <p>Enjoy adorable Kirby-themed food and desserts</p>
+                        <div class="price">$10 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.squarespace-cdn.com/content/v1/652732149424c20baf5e26c9/80dc3303-a302-4add-8112-fc8f74961f8b/tokyo-shibuya-sky-deck-selfie.jpg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Shibuya Sky</h3>
+                        <p>Experience breathtaking views from Tokyo's rooftop observatory</p>
+                        <div class="price">$15 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://imagedelivery.net/b5EBo9Uo-OK6SM09ZTkEZQ/rqZonhNBXB2dLciiN4vN8W/width=3840,quality=80') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>TeamLab</h3>
+                        <p>Immerse yourself in digital art and interactive exhibitions</p>
+                        <div class="price">$22 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1563281577-a7be47e20db9?w=500') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Capybara Cafe</h3>
+                        <p>Relax and interact with adorable capybaras</p>
+                        <div class="price">$20 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://transcode-v2.app.engoo.com/image/fetch/f_auto,c_lfill,w_300,dpr_3/https://assets.app.engoo.com/images/42sZ3AJwVSSaXz3Xrg7ydu.jpeg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Universal Studios Japan (USJ)</h3>
+                        <p>Experience the magic of Universal Studios in Osaka</p>
+                        <div class="price">$60 USD</div>
+                        <a onclick="showSection('booking')" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://www.thepoortraveler.net/wp-content/uploads/2025/03/Tokyo-DisneySea-Travel-Guide.jpg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Tokyo DisneySea</h3>
+                        <p>Explore the unique nautical-themed Disney park</p>
+                        <div class="price">Contact for Price</div>
+                        <a onclick="showSection('contact')" class="btn">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card">
+                    <div class="ticket-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://eladelantado.com/en/wp-content/uploads/2025/10/disneyland-tokio-halloween.jpg') center/cover;"></div>
+                    <div class="ticket-content">
+                        <h3>Tokyo Disneyland</h3>
+                        <p>Experience the happiest place on earth, Tokyo style</p>
+                        <div class="price">Contact for Price</div>
+                        <a onclick="showSection('contact')" class="btn">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking" class="section hidden">
+        <div class="container">
+            <h2 class="section-title">Book Your Tickets</h2>
+            <div class="info-box">
+                <h3>📋 How to Book:</h3>
+                <p>1. Fill in the booking form below<br>
+                2. Click Submit - WhatsApp will open with your booking details<br>
+                3. Send the message to us on WhatsApp<br>
+                4. We'll confirm availability and guide you through payment</p>
+            </div>
+            <div class="booking-form">
+                <div id="successMessage" class="success-message hidden">
+                    WhatsApp is opening with your booking details. Please send the message to complete your booking request!
+                </div>
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <div class="form-group">
+                        <label for="eventType">Select Attraction</label>
+                        <select id="eventType" required>
+                            <option value="">Choose an attraction</option>
+                            <option value="Ghibli Museum">Ghibli Museum - $20 USD</option>
+                            <option value="Ghibli Park">Ghibli Park - $50 USD</option>
+                            <option value="Pokemon Cafe">Pokemon Cafe - $10 USD</option>
+                            <option value="Kirby Cafe">Kirby Cafe - $10 USD</option>
+                            <option value="Shibuya Sky">Shibuya Sky - $15 USD</option>
+                            <option value="TeamLab">TeamLab - $22 USD</option>
+                            <option value="Capybara Cafe">Capybara Cafe - $20 USD</option>
+                            <option value="Universal Studios Japan (USJ)">Universal Studios Japan (USJ) - $60 USD</option>
+                            <option value="Tokyo DisneySea">Tokyo DisneySea - Contact for Price</option>
+                            <option value="Tokyo Disneyland">Tokyo Disneyland - Contact for Price</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tickets">Number of Tickets</label>
+                        <input type="number" id="tickets" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+81 XX XXXX XXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes (Optional)</label>
+                        <textarea id="notes" rows="4" placeholder="Any special requests or questions?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Submit Booking via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment" class="section hidden">
+        <div class="container">
+            <h2 class="section-title">Payment Methods</h2>
+            <div class="info-box">
+                <h3>💳 Payment Process:</h3>
+                <p>1. Click on your preferred payment method below<br>
+                2. Payment details will be displayed<br>
+                3. Make the payment using the provided details<br>
+                4. Take a screenshot of your payment confirmation<br>
+                5. Send the screenshot to us via WhatsApp</p>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-card" onclick="showPaymentDetails('revolut')">
+                    <div class="payment-icon">💰</div>
+                    <h3>Revolut</h3>
+                    <p>Fast and secure digital payments</p>
+                    <div class="btn">Select Revolut</div>
+                </div>
+
+                <div class="payment-card" onclick="showPaymentDetails('crypto')">
+                    <div class="payment-icon">₿</div>
+                    <h3>Crypto Wallet</h3>
+                    <p>Bitcoin, USDT, and more</p>
+                    <div class="btn">Select Crypto</div>
+                </div>
+
+                <div class="payment-card" onclick="showPaymentDetails('giftcard')">
+                    <div class="payment-icon">🎁</div>
+                    <h3>Gift Card</h3>
+                    <p>Razer Gold & Steam</p>
+                    <div class="btn">Select Gift Card</div>
+                </div>
+            </div>
+
+            <!-- Payment Details Modal -->
+            <div id="paymentDetailsModal" style="display: none; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <h3 style="color: #ff6b9d; margin-bottom: 1rem;" id="paymentMethodTitle">Payment Details</h3>
+                <div id="paymentDetailsContent" style="background: #f0f8ff; padding: 1.5rem; border-radius: 5px; margin-bottom: 1.5rem;">
+                    <!-- Details will be inserted here -->
+                </div>
+                <div style="text-align: center;">
+                    <a id="sendReceiptBtn" href="#" target="_blank" class="btn" style="display: inline-block; margin-bottom: 1rem;">📸 Send Payment Screenshot via WhatsApp</a>
+                    <br>
+                    <button onclick="closePaymentDetails()" class="btn" style="background: #666; margin-top: 0.5rem;">Close</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3 style="color: #ff6b9d; margin-bottom: 1rem;">Need Help?</h3>
+                <a href="https://wa.me/819072422353?text=Hi%20Nekonyan%20Tour,%20I%20need%20help%20with%20payment" target="_blank" class="whatsapp-btn">
+                    💬 Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviews" class="section hidden">
+        <div class="container">
+            <div class="reviews-header">
+                <h2>⭐ Client Reviews</h2>
+                <p style="color: #666; font-size: 1.1rem;">See what our happy customers say about Nekonyan Tour</p>
+            </div>
+
+            <div class="reviews-stats">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+
+            <div class="reviews-slider">
+                <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+                
+                <div class="review-container" id="reviewContainer">
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/VsCwmX6M/1.png" alt="Review 1" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/xjzQnLC6/2.png" alt="Review 2" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/qB3r42Rw/4.png" alt="Review 3" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/pVFvRKTc/5.png" alt="Review 4" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/MZQwq1Tr/6.png" alt="Review 5" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/ncfJzMj1/8.png" alt="Review 6" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/PrnjxNp2/9.png" alt="Review 7" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/QxZ3tV9S/10.png" alt="Review 8" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/sDCrX1QT/11.png" alt="Review 9" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/PrnjxNpV/12.png" alt="Review 10" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/Wbcv3tFK/13.png" alt="Review 11" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/pXMHTyhS/14.png" alt="Review 12" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/CLpg1dn0/15.png" alt="Review 13" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/jdYb5CnR/16.png" alt="Review 14" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/gkbWJrLc/17.png" alt="Review 15" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/bNfhJdSp/18.png" alt="Review 16" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/QxgrWscG/19.png" alt="Review 17" class="review-image">
+                    </div>
+                    <div class="review-slide">
+                        <img src="https://i.postimg.cc/MK08jx1S/21.png" alt="Review 18" class="review-image">
+                    </div>
+                </div>
+
+                <div class="slider-dots">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                    <span class="dot" onclick="currentSlide(7)"></span>
+                    <span class="dot" onclick="currentSlide(8)"></span>
+                    <span class="dot" onclick="currentSlide(9)"></span>
+                    <span class="dot" onclick="currentSlide(10)"></span>
+                    <span class="dot" onclick="currentSlide(11)"></span>
+                    <span class="dot" onclick="currentSlide(12)"></span>
+                    <span class="dot" onclick="currentSlide(13)"></span>
+                    <span class="dot" onclick="currentSlide(14)"></span>
+                    <span class="dot" onclick="currentSlide(15)"></span>
+                    <span class="dot" onclick="currentSlide(16)"></span>
+                    <span class="dot" onclick="currentSlide(17)"></span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.2rem; color: #666; margin-bottom: 1rem;">Ready to create your own amazing experience?</p>
+                <a onclick="showSection('booking')" class="btn" style="font-size: 1.1rem; padding: 1rem 2.5rem; cursor: pointer;">Book Your Tickets Now</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="section hidden">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+                Have questions about ticket availability? Reach out to us through any of these channels:
+            </p>
+            <div class="contact-methods">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>For detailed inquiries</p>
+                    <a href="mailto:jpnekonyan@gmail.com">jpnekonyan@gmail.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>Quick responses (Best option!)</p>
+                    <a href="https://wa.me/819072422353?text=Hi%20Nekonyan%20Tour,%20I%20have%20a%20question" target="_blank">+81 90-7242-2353</a>
+                    <br><br>
+                    <a href="https://wa.me/819072422353?text=Hi%20Nekonyan%20Tour,%20I%20have%20a%20question" target="_blank" class="btn">Open WhatsApp</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✈️</div>
+                    <h3>Telegram</h3>
+                    <p>Instant messaging</p>
+                    <a href="https://t.me/nekonyantour" target="_blank">@nekonyantour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Nekonyan Tour. All rights reserved.</p>
+        <p>Your trusted partner for unforgettable Japanese experiences 🐱</p>
+        <p style="margin-top: 1rem;">📧 jpnekonyan@gmail.com | 💬 WhatsApp: +81 90-7242-2353</p>
+    </footer>
+
+    <script>
+        // Show/Hide sections
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Payment WhatsApp
+        function openWhatsAppPayment(method) {
+            const message = 'Hi Nekonyan Tour, I would like to make a payment using ' + method + '. Please provide me with the payment details.';
+            const whatsappUrl = 'https://wa.me/819072422353?text=' + encodeURIComponent(message);
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Show payment details
+        function showPaymentDetails(method) {
+            const modal = document.getElementById('paymentDetailsModal');
+            const title = document.getElementById('paymentMethodTitle');
+            const content = document.getElementById('paymentDetailsContent');
+            const sendBtn = document.getElementById('sendReceiptBtn');
+            
+            let detailsHTML = '';
+            let whatsappMessage = '';
+            
+            if (method === 'revolut') {
+                title.textContent = '💰 Revolut Payment Details';
+                detailsHTML = '<p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>Send payment to:</strong></p>' +
+                    '<p style="font-size: 1.3rem; color: #ff6b9d; font-weight: bold; margin-bottom: 1rem;">Dome51389@gmail.com</p>' +
+                    '<p style="color: #666;">1. Open your Revolut app<br>2. Send money to the email above<br>3. Take a screenshot of the confirmation<br>4. Click the button below to send us the screenshot</p>';
+                whatsappMessage = 'Hi Nekonyan Tour, I have completed payment via Revolut to Dome51389@gmail.com. Sending payment screenshot now.';
+            } else if (method === 'paypal') {
+                title.textContent = '💙 PayPal Payment Details';
+                detailsHTML = '<p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>Send payment to:</strong></p>' +
+                    '<p style="font-size: 1.3rem; color: #ff6b9d; font-weight: bold; margin-bottom: 1rem;">adeladwealth@gmail.com</p>' +
+                    '<p style="color: #666;">1. Open PayPal<br>2. Send money to the email above<br>3. Take a screenshot of the confirmation<br>4. Click the button below to send us the screenshot</p>';
+                whatsappMessage = 'Hi Nekonyan Tour, I have completed payment via PayPal to adeladwealth@gmail.com. Sending payment screenshot now.';
+            } else if (method === 'crypto') {
+                title.textContent = '₿ Crypto Wallet Payment Details';
+                detailsHTML = '<p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>Select your cryptocurrency:</strong></p>' +
+                    '<div style="background: #fff; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; border: 2px solid #ff6b9d;">' +
+                    '<p style="font-weight: bold; color: #ff6b9d; margin-bottom: 0.5rem;">₿ Bitcoin (BTC)</p>' +
+                    '<p style="font-size: 0.9rem; word-break: break-all; color: #333;">bc1qc7vexa40xrt6xfmtj06l9ql2fw66l2xa8fxycx</p>' +
+                    '</div>' +
+                    '<div style="background: #fff; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; border: 2px solid #ff6b9d;">' +
+                    '<p style="font-weight: bold; color: #ff6b9d; margin-bottom: 0.5rem;">💵 USDT (ERC20)</p>' +
+                    '<p style="font-size: 0.9rem; word-break: break-all; color: #333;">0xc83f00a757b2ef072bfae5d7105c617078190886</p>' +
+                    '</div>' +
+                    '<div style="background: #fff; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; border: 2px solid #ff6b9d;">' +
+                    '<p style="font-weight: bold; color: #ff6b9d; margin-bottom: 0.5rem;">◎ Solana (SOL)</p>' +
+                    '<p style="font-size: 0.9rem; word-break: break-all; color: #333;">7kHRgBUMZuGD9miRnpc7syJEVQpfQrCyU7CacyUxnxCC</p>' +
+                    '</div>' +
+                    '<div style="background: #fff; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; border: 2px solid #ff6b9d;">' +
+                    '<p style="font-weight: bold; color: #ff6b9d; margin-bottom: 0.5rem;">⟠ Ethereum (ETH)</p>' +
+                    '<p style="font-size: 0.9rem; word-break: break-all; color: #333;">0xc83f00a757b2ef072bfae5d7105c617078190886</p>' +
+                    '</div>' +
+                    '<p style="color: #666; margin-top: 1rem;">1. Copy the wallet address for your chosen cryptocurrency<br>2. Send the payment from your crypto wallet<br>3. Take a screenshot of the transaction confirmation<br>4. Click the button below to send us the screenshot</p>';
+                whatsappMessage = 'Hi Nekonyan Tour, I have completed payment via Cryptocurrency. Sending transaction screenshot now.';
+            } else if (method === 'wise') {
+                title.textContent = '🌍 Wise Payment Details';
+                detailsHTML = '<p style="font-size: 1.1rem; margin-bottom: 1rem; color: #ff6b9d;"><strong>Please contact us for Wise payment details</strong></p>' +
+                    '<p style="color: #666;">Click the button below to get our Wise account information via WhatsApp.</p>';
+                whatsappMessage = 'Hi Nekonyan Tour, I would like to pay via Wise. Please provide your Wise payment details.';
+            } else if (method === 'giftcard') {
+                title.textContent = '🎁 Gift Card Payment';
+                detailsHTML = '<p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>We Accept:</strong></p>' +
+                    '<p style="font-size: 1.2rem; color: #ff6b9d; font-weight: bold; margin-bottom: 0.5rem;">🎮 Razer Gold</p>' +
+                    '<p style="font-size: 1.2rem; color: #ff6b9d; font-weight: bold; margin-bottom: 1rem;">🎮 Steam Gift Cards</p>' +
+                    '<p style="color: #666; margin-top: 1rem;">1. Purchase a Razer Gold or Steam gift card<br>2. Take a screenshot of the gift card code<br>3. Click the button below to send us the code via WhatsApp<br>4. We will verify and process your booking</p>';
+                whatsappMessage = 'Hi Nekonyan Tour, I would like to pay with a Gift Card (Razer Gold/Steam). Sending the gift card details now.';
+            }
+            
+            content.innerHTML = detailsHTML;
+            sendBtn.href = 'https://wa.me/819072422353?text=' + encodeURIComponent(whatsappMessage);
+            modal.style.display = 'block';
+            
+            // Scroll to modal
+            modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closePaymentDetails() {
+            document.getElementById('paymentDetailsModal').style.display = 'none';
+        }
+
+        // Booking form submission
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const formData = {
+                attraction: document.getElementById('eventType').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                tickets: document.getElementById('tickets').value,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            const whatsappMessage = '🎫 NEW BOOKING REQUEST 🎫\n\n' +
+                'Attraction: ' + formData.attraction + '\n' +
+                'Date: ' + formData.date + '\n' +
+                'Time: ' + formData.time + '\n' +
+                'Number of Tickets: ' + formData.tickets + '\n\n' +
+                '👤 Customer Details:\n' +
+                'Name: ' + formData.name + '\n' +
+                'Email: ' + formData.email + '\n' +
+                'Phone: ' + formData.phone + '\n\n' +
+                '📝 Additional Notes: ' + (formData.notes || 'None');
+
+            const whatsappUrl = 'https://wa.me/819072422353?text=' + encodeURIComponent(whatsappMessage);
+            window.open(whatsappUrl, '_blank');
+            
+            document.getElementById('successMessage').classList.remove('hidden');
+            
+            setTimeout(function() {
+                document.getElementById('successMessage').classList.add('hidden');
+                document.getElementById('bookingForm').reset();
+            }, 5000);
+        }
+
+        // Reviews slider
+        let currentSlideIndex = 0;
+
+        function showSlide(index) {
+            const container = document.getElementById('reviewContainer');
+            const slides = document.querySelectorAll('.review-slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (index >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (index < 0) {
+                currentSlideIndex = slides.length - 1;
+            } else {
+                currentSlideIndex = index;
+            }
+            
+            container.style.transform = 'translateX(-' + (currentSlideIndex * 100) + '%)';
+            
+            dots.forEach(function(dot, i) {
+                if (i === currentSlideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlideIndex + direction);
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+        }
+
+        // Auto-advance slides every 5 seconds
+        setInterval(function() {
+            changeSlide(1);
+        }, 5000);
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            dateInput.setAttribute('min', today);
+        }
+    </script>
+</body>
+</html>
